@@ -1,0 +1,17 @@
+# Dedicated Cloudflare tunnel for the RM Que read-only marketing site.
+# Isolated from the sofia-miniapp tunnel so restarting/edging this one
+# can never disturb Sofia's live 8020 link.
+#
+#  solar.rmqueonlinebusiness.com  ->  http://127.0.0.1:8090  (static site only)
+#
+# The DNS CNAME for solar.rmqueonlinebusiness.com already points to this
+# tunnel's UUID (d49b5ab6-69c8-4d5d-89fd-8277c04e7512.cfargotunnel.com).
+tunnel: d49b5ab6-69c8-4d5d-89fd-8277c04e7512
+credentials-file: /Users/rogelioquevedo/.cloudflared/d49b5ab6-69c8-4d5d-89fd-8277c04e7512.json
+# QUIC (UDP) flaps on this network ("failed to accept QUIC stream: Application
+# error 0x0 (remote)" since 2026-12-18) — force TCP-based http2 transport.
+protocol: http2
+ingress:
+  - hostname: solar.rmqueonlinebusiness.com
+    service: http://127.0.0.1:8090
+  - service: http_status:404
